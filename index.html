@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELiT' Barber shop — coiffeur — Angoulême</title>
+  <meta name="description" content="Découvrez ELiT' Barber shop à Angoulême, votre coiffeur moderne et chaleureux pour des coupes tendance et soins capillaires.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #B87D4B;
+      --secondary: #F5E9DC;
+      --background: #FFF8F3;
+      --text: #2C1B13;
+      --cta: #D98C3A;
+      --radius: 12px;
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Quicksand', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-heading); }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,248,243,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(184,125,75,0.15);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .nav.scrolled { box-shadow: 0 2px 20px rgba(44,27,19,0.1); }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-cta {
+      background: var(--cta);
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: var(--radius);
+      transition: background 0.2s ease, transform 0.2s ease !important;
+    }
+
+    .nav-cta:hover { background: var(--primary) !important; transform: translateY(-1px); }
+
+    .hamburger {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-menu {
+      display: none;
+      background: var(--background);
+      border-top: 1px solid rgba(184,125,75,0.15);
+      padding: 16px 20px 24px;
+    }
+
+    .mobile-menu.open { display: block; }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(184,125,75,0.1);
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:hover { color: var(--primary); }
+
+    .mobile-menu .nav-cta {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 24px;
+      background: var(--cta);
+      color: #fff;
+      border-radius: var(--radius);
+      font-weight: 700;
+      text-align: center;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .hamburger { display: none; }
+      .mobile-menu { display: none !important; }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 64px;
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--background) 60%, #ffe8cc 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(184,125,75,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(217,140,58,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(184,125,75,0.1);
+      border: 1px solid rgba(184,125,75,0.3);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span { color: var(--primary); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(44,27,19,0.72);
+      margin-bottom: 40px;
+      font-weight: 500;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--cta);
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: var(--radius);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(217,140,58,0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(184,125,75,0.4);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--primary);
+      padding: 15px 36px;
+      border-radius: var(--radius);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 2px solid var(--primary);
+      transition: background 0.25s, color 0.25s, transform 0.25s;
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      margin-top: 52px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: rgba(44,27,19,0.6);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-btns { flex-direction: row; justify-content: center; }
+      .btn-primary, .btn-secondary { width: auto; }
+    }
+
+    /* ===== SECTION BASE ===== */
+    section {
+      padding: 48px 16px;
+    }
+
+    @media (min-width: 768px) {
+      section { padding: 96px 24px; }
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.25;
+    }
+
+    .section-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      margin-bottom: 48px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about { background: var(--secondary); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .about-visual {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--cta) 100%);
+      border-radius: var(--radius);
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual-icon {
+      font-size: 6rem;
+      opacity: 0.3;
+    }
+
+    .about-visual-text {
+      position: absolute;
+      text-align: center;
+      color: #fff;
+    }
+
+    .about-visual-text h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .about-visual-text p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-top: 6px;
+    }
+
+    .about-body {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: rgba(44,27,19,0.82);
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .about-feature-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(184,125,75,0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ===== SERVICES ===== */
+    .services { background: var(--background); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 600px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .service-card {
+      background: var(--secondary);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(184,125,75,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--cta));
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(184,125,75,0.18);
+    }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, rgba(184,125,75,0.12), rgba(217,140,58,0.2));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 20px;
+    }
+
+    .service-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: rgba(44,27,19,0.68);
+      line-height: 1.6;
+    }
+
+    /* ===== EQUIPE / TRUST ===== */
+    .equipe { background: var(--secondary); }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .trust-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .trust-card {
+      background: var(--background);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+      border: 1px solid rgba(184,125,75,0.12);
+      transition: transform 0.25s;
+    }
+
+    .trust-card:hover { transform: translateY(-4px); }
+
+    .trust-icon {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .trust-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .trust-desc {
+      font-size: 0.82rem;
+      color: rgba(44,27,19,0.65);
+    }
+
+    /* ===== REVIEWS ===== */
+    .reviews { background: var(--background); }
+
+    .reviews-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .reviews-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--secondary);
+      border: 1px solid rgba(184,125,75,0.2);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+    }
+
+    .rating-stars { color: #F5A623; font-size: 1.15rem; letter-spacing: 2px; }
+
+    .rating-score {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--text);
+    }
+
+    .rating-count {
+      font-size: 0.85rem;
+      color: rgba(44,27,19,0.6);
+      font-weight: 600;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .review-card {
+      background: var(--secondary);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      border: 1px solid rgba(184,125,75,0.1);
+      position: relative;
+      transition: box-shadow 0.3s;
+    }
+
+    .review-card:hover { box-shadow: 0 8px 32px rgba(184,125,75,0.15); }
+
+    .review-quote {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 3rem;
+      color: rgba(184,125,75,0.15);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .review-stars { color: #F5A623; font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+
+    .review-text {
+      font-size: 0.97rem;
+      line-height: 1.75;
+      color: rgba(44,27,19,0.82);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-avatar {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--primary), var(--cta));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      font-family: var(--font-heading);
+      flex-shrink: 0;
+    }
+
+    .review-author-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .review-verified {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* ===== GALLERY ===== */
+    .galerie { background: var(--secondary); }
+
+    .gallery-placeholder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-placeholder-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .gallery-card {
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--cta) 60%, #e8a05a 100%);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .gallery-card:hover { transform: scale(1.02); }
+
+    .gallery-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(44,27,19,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-card:hover .gallery-card-overlay { opacity: 1; }
+
+    .gallery-card-icon {
+      font-size: 2.4rem;
+      opacity: 0.5;
+    }
+
+    .gallery-card-label {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .gallery-caption {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.95rem;
+      color: rgba(44,27,19,0.6);
+      font-style: italic;
+    }
+
+    /* ===== HOURS + MAP ===== */
+    .contact-rapide { background: var(--background); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .hours-table { width: 100%; border-collapse: collapse; }
+
+    .hours-table tr {
+      border-bottom: 1px solid rgba(184,125,75,0.1);
+    }
+
+    .hours-table tr:last-child { border-bottom: none; }
+
+    .hours-table td {
+      padding: 12px 8px;
+      font-size: 0.92rem;
+    }
+
+    .hours-table td:first-child {
+      font-weight: 700;
+      color: var(--text);
+      width: 44%;
+    }
+
+    .hours-table td:last-child {
+      color: rgba(44,27,19,0.72);
+    }
+
+    .hours-closed {
+      color: #C0392B !important;
+      font-weight: 600;
+    }
+
+    .hours-open { color: var(--primary) !important; font-weight: 600; }
+
+    .today-row { background: rgba(184,125,75,0.06); border-radius: 6px; }
+
+    .contact-info-block {
+      background: var(--secondary);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(184,125,75,0.12);
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .contact-info-item:last-child { margin-bottom: 0; }
+
+    .contact-info-icon {
+      width: 40px; height: 40px;
+      background: rgba(184,125,75,0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .contact-info-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .contact-info-value {
+      font-size: 0.97rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .contact-info-value a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-info-value a:hover { color: var(--primary); }
+
+    .map-wrapper {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(184,125,75,0.15);
+      height: 260px;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ===== CONTACT FORM ===== */
+    .contact-form-section { background: var(--secondary); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .form-grid { grid-template-columns: 1fr 1.4fr; }
+    }
+
+    .form-intro-title {
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .form-intro-body {
+      font-size: 0.97rem;
+      color: rgba(44,27,19,0.72);
+      line-height: 1.75;
+    }
+
+    .form-field {
+      margin-bottom: 20px;
+    }
+
+    .form-field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-bottom: 7px;
+      letter-spacing: 0.3px;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--background);
+      border: 1.5px solid rgba(184,125,75,0.25);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.97rem;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(184,125,75,0.12);
+    }
+
+    .form-field textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-submit {
+      width: 100%;
+      background: var(--cta);
+      color: #fff;
+      padding: 16px 32px;
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 4px 16px rgba(217,140,58,0.28);
+    }
+
+    .form-submit:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(184,125,75,0.35);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--text);
+      color: rgba(255,248,243,0.85);
+      padding: 56px 16px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+    }
+
+    .footer-brand h3 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      opacity: 0.7;
+    }
+
+    .footer-rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,248,243,0.08);
+      border: 1px solid rgba(184,125,75,0.3);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      margin-top: 20px;
+    }
+
+    .footer-stars { color: #F5A623; font-size: 0.95rem; letter-spacing: 1px; }
+    .footer-score { font-weight: 800; color: #fff; font-family: var(--font-heading); }
+    .footer-count { font-size: 0.78rem; opacity: 0.65; }
+
+    .footer-col h4 {
+      color: rgba(255,248,243,0.95);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+
+    .footer-col ul li a,
+    .footer-col ul li span {
+      color: rgba(255,248,243,0.65);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--primary); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,248,243,0.1);
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom { flex-direction: row; justify-content: space-between; }
+    }
+
+    .footer-bottom p { font-size: 0.82rem; opacity: 0.5; }
+
+    .maps-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(184,125,75,0.15);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .maps-link:hover { background: rgba(184,125,75,0.28); }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    .fade-in.visible { opacity: 1; }
+
+    /* ===== SCROLL TOP ===== */
+    .scroll-top {
+      position: fixed;
+      bottom: 28px; right: 24px;
+      width: 46px; height: 46px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(184,125,75,0.4);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 900;
+    }
+
+    .scroll-top.visible { opacity: 1; transform: translateY(0); }
+    .scroll-top:hover { background: var(--cta); }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">ELiT' Barber shop</a>
+      <ul class="nav-links">
+        <li><a href="#presentation">À propos</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#equipe">Confiance</a></li>
+        <li><a href="#avis_clients">Avis</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#contact_rapide">Contact</a></li>
+        <li><a href="tel:+33627893746" class="nav-cta">Appeler</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#presentation" class="mobile-link">À propos</a></li>
+        <li><a href="#services" class="mobile-link">Services</a></li>
+        <li><a href="#equipe" class="mobile-link">Confiance</a></li>
+        <li><a href="#avis_clients" class="mobile-link">Avis clients</a></li>
+        <li><a href="#galerie" class="mobile-link">Galerie</a></li>
+        <li><a href="#contact_rapide" class="mobile-link">Contact</a></li>
+      </ul>
+      <a href="tel:+33627893746" class="nav-cta">📞 Appeler maintenant</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-content fade-in">
+      <span class="hero-badge">✂ Coiffeur à Angoulême</span>
+      <h1>Votre coiffeur à <span>Angoulême</span></h1>
+      <p class="hero-sub">Coupes tendance et soins capillaires personnalisés</p>
+      <div class="hero-btns">
+        <a href="tel:+33627893746" class="btn-primary">Prendre rendez-vous</a>
+        <a href="#presentation" class="btn-secondary">En savoir plus</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">4.8★</div>
+          <div class="hero-stat-label">Note Google</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">114</div>
+          <div class="hero-stat-label">Avis clients</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">7j</div>
+          <div class="hero-stat-label">Ouvert / semaine</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENTATION (ABOUT) -->
+  <section class="about" id="presentation">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-visual fade-in">
+          <div class="about-visual-text">
+            <h3>ELiT'</h3>
+            <p>Barber shop · Angoulême</p>
+          </div>
+        </div>
+        <div class="fade-in">
+          <span class="section-label">À propos de nous</span>
+          <h2 class="section-title">Un salon moderne au cœur d'Angoulême</h2>
+          <div class="section-divider"></div>
+          <p class="about-body">Bienvenue chez ELiT' Barber shop, votre salon de coiffure moderne et accueillant situé au cœur d'Angoulême. Nous offrons une expérience client exceptionnelle avec des services de coiffure de haute qualité. Profitez de nos commodités telles que le Wi-Fi gratuit et un parking sur place pour rendre votre visite encore plus agréable. Nous recommandons de prendre rendez-vous pour un service personnalisé et sans attente.</p>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon">📶</div>
+              <span>Wi-Fi gratuit</span>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">🅿️</div>
+              <span>Parking sur place</span>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">📅</div>
+              <span>Sur rendez-vous</span>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">✨</div>
+              <span>Service premium</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-inner">
+      <div style="text-align:center; margin-bottom: 56px;">
+        <span class="section-label fade-in">Ce que nous proposons</span>
+        <h2 class="section-title fade-in">Nos Services</h2>
+        <div class="section-divider" style="margin: 0 auto;"></div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-icon">✂️</div>
+          <h3 class="service-name">Coupes tendance</h3>
+          <p class="service-desc">Des styles modernes adaptés à votre personnalité.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🎨</div>
+          <h3 class="service-name">Colorations personnalisées</h3>
+          <p class="service-desc">Des couleurs uniques pour sublimer votre look.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">💆</div>
+          <h3 class="service-name">Soins capillaires</h3>
+          <p class="service-desc">Des traitements pour des cheveux en pleine santé.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">💡</div>
+          <h3 class="service-name">Conseils beauté</h3>
+          <p class="service-desc">Des recommandations pour entretenir votre style.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPE / TRUST SIGNALS -->
+  <section class="equipe" id="equipe">
+    <div class="section-inner">
+      <div style="text-align:center; margin-bottom: 56px;">
+        <span class="section-label fade-in">Pourquoi nous choisir</span>
+        <h2 class="section-title fade-in">Notre engagement qualité</h2>
+        <div class="section-divider" style="margin: 0 auto;"></div>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card fade-in">
+          <span class="trust-icon">🏆</span>
+          <div class="trust-title">Excellence reconnue</div>
+          <div class="trust-desc">Note de 4,8/5 sur Google avec plus de 114 avis vérifiés</div>
+        </div>
+        <div class="trust-card fade-in">
+          <span class="trust-icon">🎯</span>
+          <div class="trust-title">Précision & soin</div>
+          <div class="trust-desc">Chaque coupe réalisée avec attention et professionnalisme</div>
+        </div>
+        <div class="trust-card fade-in">
+          <span class="trust-icon">💬</span>
+          <div class="trust-title">Accueil chaleureux</div>
+          <div class="trust-desc">Une atmosphère conviviale et un service personnalisé</div>
+        </div>
+        <div class="trust-card fade-in">
+          <span class="trust-icon">📍</span>
+          <div class="trust-title">En plein centre</div>
+          <div class="trust-desc">Facilement accessible avec parking sur place à Angoulême</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVIS CLIENTS -->
+  <section class="reviews" id="avis_clients">
+    <div class="section-inner">
+      <div class="reviews-header">
+        <div>
+          <span class="section-label fade-in">Ce qu'ils disent</span>
+          <h2 class="section-title fade-in">Avis Clients</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="rating-badge fade-in">
+          <div>
+            <div class="rating-stars">★★★★★</div>
+            <div class="rating-count">114 avis Google</div>
+          </div>
+          <div class="rating-score">4.8</div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card fade-in">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">C'est juste parfait le barber est très gentil super agréable on énormément parler il fait très bien son travail ,très précis soigneux et attentionné je recommande fortement !</p>
+          <div class="review-author">
+            <div class="review-avatar">AL</div>
+            <div>
+              <div class="review-author-name">Alex Lavaure</div>
+              <div class="review-verified">✓ Avis vérifié Google</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Super barber. Personnel très professionnel et très ponctuel !</p>
+          <div class="review-author">
+            <div class="review-avatar">TB</div>
+            <div>
+              <div class="review-author-name">Tomy Brigaud</div>
+              <div class="review-verified">✓ Avis vérifié Google</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section class="galerie" id="galerie">
+    <div class="section-inner">
+      <div style="text-align:center; margin-bottom: 56px;">
+        <span class="section-label fade-in">Notre travail</span>
+        <h2 class="section-title fade-in">Galerie</h2>
+        <div class="section-divider" style="margin: 0 auto;"></div>
+      </div>
+      <div class="gallery-placeholder-grid">
+        <div class="gallery-card fade-in" style="background: linear-gradient(135deg, #B87D4B 0%, #D98C3A 100%);">
+          <div class="gallery-card-icon">✂️</div>
+          <div class="gallery-card-overlay"><span class="gallery-card-label">Coupes tendance</span></div>
+        </div>
+        <div class="gallery-card fade-in" style="background: linear-gradient(135deg, #c98a52 0%, #e09848 100%);">
+          <div class="gallery-card-icon">🎨</div>
+          <div class="gallery-card-overlay"><span class="gallery-card-label">Colorations</span></div>
+        </div>
+        <div class="gallery-card fade-in" style="background: linear-gradient(135deg, #a06535 0%, #B87D4B 100%);">
+          <div class="gallery-card-icon">💆</div>
+          <div class="gallery-card-overlay"><span class="gallery-card-label">Soins capillaires</span></div>
+        </div>
+        <div class="gallery-card fade-in" style="background: linear-gradient(135deg, #D98C3A 0%, #c97a2a 100%);">
+          <div class="gallery-card-icon">🪒</div>
+          <div class="gallery-card-overlay"><span class="gallery-card-label">Barbe & rasage</span></div>
+        </div>
+        <div class="gallery-card fade-in" style="background: linear-gradient(135deg, #b87040 0%, #d99050 100%);">
+          <div class="gallery-card-icon">💈</div>
+          <div class="gallery-card-overlay"><span class="gallery-card-label">Style classique</span></div>
+        </div>
+        <div class="gallery-card fade-in" style="background: linear-gradient(135deg, #9a5c30 0%, #B87D4B 100%);">
+          <div class="gallery-card-icon">⭐</div>
+          <div class="gallery-card-overlay"><span class="gallery-card-label">Look premium</span></div>
+        </div>
+      </div>
+      <p class="gallery-caption fade-in">Découvrez nos réalisations avant/après.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT RAPIDE (HOURS + MAP + FORM) -->
+  <section class="contact-rapide" id="contact_rapide">
+    <div class="section-inner">
+      <div style="text-align:center; margin-bottom: 56px;">
+        <span class="section-label fade-in">Venez nous voir</span>
+        <h2 class="section-title fade-in">Horaires et Adresse</h2>
+        <div class="section-divider" style="margin: 0 auto;"></div>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-info-block fade-in">
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📍</div>
+              <div>
+                <div class="contact-info-label">Adresse</div>
+                <div class="contact-info-value">7 Bd Denfert Rochereau<br>16000 Angoulême, France</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📞</div>
+              <div>
+                <div class="contact-info-label">Téléphone</div>
+                <div class="contact-info-value"><a href="tel:+33627893746">+33 6 27 89 37 46</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="fade-in">
+            <table class="hours-table">
+              <tbody>
+                <tr>
+                  <td>Lundi</td>
+                  <td class="hours-closed">Fermé</td>
+                </tr>
+                <tr>
+                  <td>Mardi</td>
+                  <td class="hours-open">9h–13h &amp; 14h–19h</td>
+                </tr>
+                <tr>
+                  <td>Mercredi</td>
+                  <td class="hours-open">9h–13h &amp; 14h–19h</td>
+                </tr>
+                <tr>
+                  <td>Jeudi</td>
+                  <td class="hours-open">10h30–13h &amp; 14h–19h</td>
+                </tr>
+                <tr>
+                  <td>Vendredi</td>
+                  <td class="hours-closed">Fermé</td>
+                </tr>
+                <tr>
+                  <td>Samedi</td>
+                  <td class="hours-open">9h–13h &amp; 14h–19h</td>
+                </tr>
+                <tr>
+                  <td>Dimanche</td>
+                  <td class="hours-open">9h–13h</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="fade-in">
+          <div class="map-wrapper" style="height: 400px;">
+            <iframe
+              src="https://maps.google.com/maps?q=45.6491768,0.1751225&z=16&output=embed"
+              loading="lazy"
+              title="ELiT' Barber shop - Angoulême"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div style="margin-top: 16px; text-align: center;">
+            <a href="https://maps.google.com/?q=7+Bd+Denfert+Rochereau+16000+Angoul%C3%A8me+France" target="_blank" rel="noopener" class="maps-link">
+              🗺 Ouvrir dans Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section class="contact-form-section">
+    <div class="section-inner">
+      <div class="form-grid">
+        <div class="fade-in">
+          <span class="section-label">Contactez-nous</span>
+          <h2 class="form-intro-title section-title">Écrivez-nous</h2>
+          <div class="section-divider"></div>
+          <p class="form-intro-body">Pour toute question ou prise de rendez-vous, contactez-nous dès maintenant. Nous vous répondrons dans les meilleurs délais.</p>
+          <div style="margin-top: 32px;">
+            <a href="tel:+33627893746" class="btn-primary" style="display: inline-block; width: auto;">📞 Appeler directement</a>
+          </div>
+        </div>
+        <form action="#" method="post" class="fade-in">
+          <div class="form-field">
+            <label for="name">Votre nom</label>
+            <input type="text" id="name" name="name" placeholder="Jean Dupont" required>
+          </div>
+          <div class="form-field">
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" name="email" placeholder="jean@exemple.fr" required>
+          </div>
+          <div class="form-field">
+            <label for="phone">Téléphone (optionnel)</label>
+            <input type="tel" id="phone" name="phone" placeholder="+33 6 00 00 00 00">
+          </div>
+          <div class="form-field">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message" placeholder="Bonjour, je souhaite prendre rendez-vous pour…" required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Envoyer le message ✉</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>ELiT' Barber shop</h3>
+          <p>Votre salon de coiffure moderne et accueillant au cœur d'Angoulême. Coupes tendance, colorations, soins capillaires et conseils beauté.</p>
+          <div class="footer-rating-badge">
+            <div>
+              <div class="footer-stars">★★★★★</div>
+              <div class="footer-count">114 avis Google</div>
+            </div>
+            <div class="footer-score">4.8</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#presentation">À propos</a></li>
+            <li><a href="#services">Nos services</a></li>
+            <li><a href="#equipe">Notre engagement</a></li>
+            <li><a href="#avis_clients">Avis clients</a></li>
+            <li><a href="#galerie">Galerie</a></li>
+            <li><a href="#contact_rapide">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Informations</h4>
+          <ul>
+            <li><span>📍 7 Bd Denfert Rochereau</span></li>
+            <li><span>16000 Angoulême, France</span></li>
+            <li><a href="tel:+33627893746">📞 +33 6 27 89 37 46</a></li>
+            <li style="margin-top: 12px;"><span>Mar–Mer–Sam : 9h–19h</span></li>
+            <li><span>Jeu : 10h30–19h</span></li>
+            <li><span>Dim : 9h–13h</span></li>
+            <li><span>Lun & Ven : Fermé</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 ELiT' Barber shop · Angoulême · Tous droits réservés</p>
+        <a href="https://maps.google.com/?q=7+Bd+Denfert+Rochereau+16000+Angoul%C3%A8me+France" target="_blank" rel="noopener" class="maps-link">
+          🗺 Voir sur Google Maps
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" id="scrollTop" aria-label="Retour en haut">↑</button>
+
+  <script>
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Sticky nav shadow
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Scroll to top
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Fade-in on scroll (IntersectionObserver)
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Hero immediate visibility
+    document.querySelector('.hero .fade-in').classList.add('visible');
+
+    // Highlight today's hours
+    const days = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+    const today = days[new Date().getDay()];
+    const rows = document.querySelectorAll('.hours-table tr');
+    rows.forEach(row => {
+      if (row.cells[0] && row.cells[0].textContent.trim() === today) {
+        row.classList.add('today-row');
+      }
+    });
+
+    // Form submit handler
+    const form = document.querySelector('form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('.form-submit');
+        btn.textContent = '✓ Message envoyé !';
+        btn.style.background = '#27ae60';
+        setTimeout(() => {
+          btn.textContent = 'Envoyer le message ✉';
+          btn.style.background = '';
+          form.reset();
+        }, 3500);
+      });
+    }
+  </script>
+</body>
+</html>
